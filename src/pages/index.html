@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Electric Bill</title>
+    <link rel="stylesheet" href="../style/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-icon">⚡</div>
+        <h1 class="title">Electric Bill</h1>
+      </div>
+      <button
+        class="dark-toggle"
+        onclick="toggleDarkMode()"
+        aria-label="Toggle dark mode"
+      >
+        🌙
+      </button>
+    </div>
+
+    <div class="layout">
+      <!-- LEFT: CHARTS -->
+      <div class="left">
+        <div class="card chart-card">
+          <p class="chart-title">Daily Bill History</p>
+          <div class="chart-wrap">
+            <canvas id="lineChart"></canvas>
+            <div class="empty-state" id="lineEmpty" style="display: none">
+              <span class="empty-state-icon">📈</span>
+              <span>Add bills to see the chart</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <p class="chart-title">Monthly Breakdown</p>
+          <div class="pie-wrap">
+            <canvas id="pieChart"></canvas>
+            <div class="empty-state" id="pieEmpty" style="display: none">
+              <span class="empty-state-icon">🥧</span>
+              <span>No monthly data yet</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: CONTROLS + STATS -->
+      <div class="right">
+        <!-- ADD BILL -->
+        <div class="card">
+          <p class="card-label">Add Entry</p>
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" />
+          </div>
+          <div class="form-group">
+            <label for="amount">Amount (₱)</label>
+            <input
+              type="number"
+              id="amount"
+              placeholder="0.00"
+              min="0"
+              step="0.01"
+            />
+          </div>
+          <button class="btn-add" onclick="addBill()">+ Add Bill</button>
+        </div>
+
+        <!-- DAILY DERIVATIVE -->
+        <div class="card">
+          <p class="card-label">Daily Rate</p>
+          <p class="stat-value accent" id="dailyDeriv">₱ 0.00 / day</p>
+        </div>
+
+        <!-- ACCELERATION -->
+        <div class="card">
+          <p class="card-label">Monthly Acceleration</p>
+          <p class="stat-value" id="accel">₱ 0.00 / mo²</p>
+        </div>
+
+        <!-- FORECAST -->
+        <div class="card">
+          <p class="card-label">Next Month Forecast</p>
+          <p class="stat-value accent" id="forecast">₱ 0.00</p>
+        </div>
+
+        <!-- RISK -->
+        <div class="card">
+          <p class="card-label">Risk Level</p>
+          <div id="risk"><span class="risk-badge risk-low">● LOW</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTRIBUTORS -->
+    <section class="contributors-section">
+      <p class="section-heading">Built By</p>
+      <div class="contributors-grid">
+        <div class="contributor-card">
+          <img
+            src="../assets/taisei.png"
+            onerror="this.style.display = 'none'"
+          />
+          <h3>Taisei Domingo</h3>
+          <p class="role">Lead & Backend Developer</p>
+        </div>
+        <div class="contributor-card">
+          <img src="../assets/iris.png" onerror="this.style.display = 'none'" />
+          <h3>Iris Joyce Nilo</h3>
+          <p class="role">Math Specialist & Frontend Developer</p>
+        </div>
+        <div class="contributor-card">
+          <img src="../assets/Geo.png" onerror="this.style.display = 'none'" />
+          <h3>Geohannah Sobretodo</h3>
+          <p class="role">UI / UX & Performance Engineer</p>
+        </div>
+        <div class="contributor-card">
+          <img
+            src="../assets/Ocampo.png"
+            onerror="this.style.display = 'none'"
+          />
+          <h3>Samantha Ocampo</h3>
+          <p class="role">QA & Algorithm Engineer</p>
+        </div>
+      </div>
+    </section>
+
+    <script src="../pages/script/data.js"></script>
+    <script src="../pages/script/math.js"></script>
+    <script src="../pages/script/charts.js"></script>
+    <script src="../pages/script/app.js"></script>
+  </body>
+</html>
