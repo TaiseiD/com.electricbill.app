@@ -1,7 +1,6 @@
 let lineChart;
 let pieChart;
 
-/* BUG FIX: generate enough colors for any number of months */
 function pieColors(n) {
   const base = [
     "#3b82f6",
@@ -52,7 +51,6 @@ function drawCharts() {
 
   if (lineChart) lineChart.destroy();
 
-  /* BUG FIX: show empty state when no data */
   if (s.length === 0) {
     lineCanvas.style.display = "none";
     if (lineEmpty) lineEmpty.style.display = "flex";
